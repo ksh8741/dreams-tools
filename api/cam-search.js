@@ -1,0 +1,1 @@
+module.exports=async(req,res)=>{const {handleApi}=await import('../lib/cam-service.mjs');const u=new URL('https://local/api/cam-search');u.searchParams.set('nickname',String(req.query.nickname||''));const r=await handleApi(new Request(u,{method:req.method}));res.status(r.status);r.headers.forEach((v,k)=>res.setHeader(k,v));res.send(await r.text())};
